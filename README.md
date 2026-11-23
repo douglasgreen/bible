@@ -79,7 +79,7 @@ The planning cutoff for this revision is **November 7, 2026**. Claims about arch
 
 ## The shape of a commentary chapter
 
-Every commentary chapter is built from the same small set of moves. The moves are marked with bold lead-ins, not headings, so that a one-page chapter does not fill up with typographic scaffolding. A bold label closes after the lead phrase; the paragraph continues in plain text.
+Every commentary chapter is built from the same small set of moves. The moves are marked with bold lead-ins, not headings, so that a short chapter does not fill up with typographic scaffolding. A bold label closes after the lead phrase; the paragraph continues in plain text.
 
 ### Standard architecture
 
@@ -116,11 +116,11 @@ The order is fixed:
 
 A chapter that needs a different move should propose it in its brief and update this README and `AGENTS.md` before using it. The controlled vocabulary exists so that 1,402 chapters do not drift into 1,402 private formats.
 
-### Word and page targets
+### Word and page estimates
 
-A standard chapter is about one typeset page: normally 350–550 words of body text, plus 3–6 footnotes. A chapter marked for emphasis may run to about two pages: normally 550–900 words, plus up to 10 footnotes. A chapter below 250 words is probably a stub; a chapter above 900 words needs a recorded reason in its brief.
+Page counts are body-text estimates at 500 words per page, excluding images and footnotes. A standard chapter is about 500 words of body text; a less significant chapter may run shorter, and a more significant chapter may run longer. Footnotes are additional and are not capped; their length follows the evidence. A chapter below 250 words is probably a stub; a chapter that runs beyond about two pages (1,000 words) needs a recorded reason in its brief.
 
-These are drafting targets, not a license to pad. A short chapter on Philemon may do its work in 400 words; a long chapter on Romans 8 may need 800. The page budget carries an emphasis reserve for the chapters that need it.
+These are drafting estimates, not a license to pad. A short chapter on Philemon may do its work in 300 words; a long chapter on Romans 8 may need 1,000 words or more. The 1,527-page chapter subtotal is an envelope distributed by significance, not a fixed page per chapter.
 
 ### What no chapter may do
 
@@ -379,7 +379,7 @@ The essay is not a second citation ledger. Works used as evidence are cited in t
 
 ## Page budget
 
-The base is one page for each of the 1,402 Bible chapters. The emphasis reserve allows selected chapters to run to two pages. The chapter allocations include the chapter’s footnotes, tables, and any visual; the Introduction and appendices are budgeted separately below.
+Page counts are body-text estimates at 500 words per page, excluding images and footnotes. The 1,527-page chapter subtotal is an envelope, not a uniform page-per-chapter allocation: less significant chapters may receive less, and more significant chapters more. The Introduction and appendices are budgeted below on the same basis; footnotes and images are additional.
 
 | Component | Chapters | Pages |
 |---|---|---|
@@ -397,9 +397,9 @@ The base is one page for each of the 1,402 Bible chapters. The emphasis reserve 
 | **Appendices subtotal** | A–E | 45 |
 | **Book total** | 10 + 14 + 1,527 + 45 | 1,596 |
 
-This is a planning allowance, not a measured length. A one-page chapter at 350–550 words plus notes is a working estimate; typeset a representative narrative chapter, a poetry chapter, a law chapter, and a table-heavy appendix before committing to the ratio. Reallocate space or compress repetition if necessary. Never shrink away evidence or footnotes to preserve a page total.
+This is a planning estimate, not a measured length. Body text at 500 words per page is the working basis; footnotes and images are additional. Typeset a representative narrative chapter, a poetry chapter, a law chapter, and a table-heavy appendix before committing to the ratio. Reallocate space or compress repetition if necessary. Never shrink away evidence or footnotes to preserve a page total.
 
-The emphasis reserve is not an entitlement. A chapter receives emphasis pages only when its brief records why: canonical weight, interpretive difficulty, or the need to cover a large unit. The reserve is currently allocated as 60 Old Testament pages, 10 Deuterocanonical pages, and 55 New Testament pages. Those numbers may change when the book is typeset, but the total must be reconciled in this table.
+The emphasis allowance is not an entitlement. A chapter receives additional space only when its brief records why: canonical weight, interpretive difficulty, or the need to cover a large unit. The allowance is currently allocated as 60 Old Testament pages, 10 Deuterocanonical pages, and 55 New Testament pages. Those numbers may change when the book is typeset, but the total must be reconciled in this table. There is no fixed per-chapter ceiling; a chapter may exceed two pages when its significance and evidence require it.
 
 ## Evidence and footnote conventions
 
@@ -435,7 +435,7 @@ The commentary is written from a Christian perspective, but it does not treat cr
 
 The register covers every table, map, figure, photograph, facsimile, and other image in the commentary, including the Introduction and appendices. No unregistered visual may be added. A planned item may be revised or removed, but the plan and the affected references must change with it.
 
-The one-page chapter does not carry a visual quota. A map or figure belongs to a book or a major unit, not to every chapter. The default is at least one substantive visual for each major unit: the Pentateuch, the Historical Books, the Psalms and Wisdom, the Prophets, the Gospels, Acts and the Letters, the Deuterocanon, and the Introduction and appendices. Shorter books share a unit visual or rely on an appendix map. A table appears in a chapter only when it does real analytical work.
+A chapter does not carry a visual quota. A map or figure belongs to a book or a major unit, not to every chapter. The default is at least one substantive visual for each major unit: the Pentateuch, the Historical Books, the Psalms and Wisdom, the Prophets, the Gospels, Acts and the Letters, the Deuterocanon, and the Introduction and appendices. Shorter books share a unit visual or rely on an appendix map. A table appears in a chapter only when it does real analytical work. Images are excluded from the body-text page estimate and reported separately, but they still need a production plan and a place in the typeset book.
 
 Maps, figures, and images use separate book-wide sequences: “Map 1”, “Figure 1”, “Image 1”. Tables are numbered within their owning file: “Gen 1, Table 1”, “App. B, Table 2”. Planning IDs such as `map-01` and `app-b-table-02` are for the register, not for prose citations.
 
@@ -513,13 +513,13 @@ The folder names and book codes come from `bible/toc.xml`. Do not rename a file 
 
 `planned`, `seeded`, `researched`, `drafted`, `checked`, `integrated`. A substantive later change reopens the affected status. The book table above is the authoritative status record at book level. A generated `status.tsv` may record per-file status once seeding begins; it is a report, not a second plan. The checker’s manifest is the authority for which files exist.
 
-**Last review:** November 7, 2026, for every book. **Review scope:** Stage 1 plan and manifest. **Outstanding blocker:** Stage 2 seeding. When a book moves, update its row’s stage and record the date, scope, and blocker for that change.
+**Last review:** November 23, 2026, for every book. **Review scope:** Stage 1 plan, page-count policy, page budget, and manifest. **Outstanding blocker:** Stage 2 seeding. When a book moves, update its row’s stage and record the date, scope, and blocker for that change.
 
 ### Current status
 
 No manuscript files exist yet. All 81 books are `planned`; all 1,408 manuscript files are unseeded. The next action is Stage 2: seed the Introduction, all 1,402 chapters, and Appendices A–E from this plan. Until then, the default checker run will report all 1,408 files as missing; that is the expected state of a planned repository, not a defect in the plan. Do not draft prose before seeding and without a researched brief.
 
-The Stage 1 exit check for this plan: every Bible chapter in `bible/toc.xml` has a manifest entry; the count is 1,402; the Introduction and five appendices have entries; the page budget reconciles; every planned visual has a register entry; the chapter architecture and genre modes are stated; and the status record is honest about the absence of a draft.
+The Stage 1 exit check for this plan: every Bible chapter in `bible/toc.xml` has a manifest entry; the count is 1,402; the Introduction and five appendices have entries; the body-text page budget reconciles at 500 words per page, with images and footnotes estimated separately; every planned visual has a register entry; the chapter architecture and genre modes are stated; and the status record is honest about the absence of a draft.
 
 ## How to use this plan
 

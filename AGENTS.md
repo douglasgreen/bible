@@ -2,9 +2,9 @@
 
 This is a collaborative, single-authored chapter-by-chapter commentary on the World English Bible (WEB), written from a confessing Christian perspective and intended to be read aloud. The title, author, rights statement, and language live in `metadata.yaml`. This file governs the writing process, evidence standards, chapter architecture, and house style; `README.md` governs the book’s plan.
 
-The deliverable is a commentary on **1,402 biblical chapters** — 929 Old Testament, 213 Deuterocanon, and 260 New Testament — plus an unnumbered Introduction and Appendices A–E. There is exactly one commentary chapter for each chapter in `bible/toc.xml`. The count is fixed. The page count is an estimate, not a reason to pad or omit evidence.
+The deliverable is a commentary on **1,402 biblical chapters** — 929 Old Testament, 213 Deuterocanon, and 260 New Testament — plus an unnumbered Introduction and Appendices A–E. There is exactly one commentary chapter for each chapter in `bible/toc.xml`. The chapter count is fixed. Page counts are estimated at 500 words per page of body text, excluding images and footnotes. They are not a reason to pad, omit evidence, or cap footnotes. Less significant chapters may receive less space; more significant chapters may receive more.
 
-The chapter is the unit of writing, but the **book** is the unit of work. Do not write a chapter in isolation from the book it belongs to, and do not let a one-page chapter become a fragment with no argument.
+The chapter is the unit of writing, but the **book** is the unit of work. Do not write a chapter in isolation from the book it belongs to, and do not let a short chapter become a fragment with no argument.
 
 ## 1. Repository and sources of truth
 
@@ -41,7 +41,7 @@ When scope, chapter structure, a book-level emphasis, a visual, a page allocatio
 
 ### Applying these rules to this repository
 
-This repository began with a plan and tooling adapted from a different book, a history of the United States. That book’s apparatus — epigraphs, opening scenes, In Focus boxes, formal debates, Legacies sections, chapter summaries, study questions, Further Reading sections, closing notes, and bridges — is **retired** here. It does not fit a one-page commentary chapter, and importing it would produce padding rather than commentary.
+This repository began with a plan and tooling adapted from a different book, a history of the United States. That book’s apparatus — epigraphs, opening scenes, In Focus boxes, formal debates, Legacies sections, chapter summaries, study questions, Further Reading sections, closing notes, and bridges — is **retired** here. It does not fit a short commentary chapter, and importing it would produce padding rather than commentary.
 
 The four adapted files are `AGENTS.md`, `README.md`, `tools/check_book.py`, and `metadata.yaml`. The XML corpus and `tools/convert_bible.py` are this repository’s own. Do not reintroduce history-book conventions by habit. If a convention from the older project is still useful, adapt it explicitly in this file and in the checker.
 
@@ -63,7 +63,7 @@ python3 tools/check_book.py --list
 
 With no arguments it checks the full manifest derived from `bible/toc.xml`, plus `chapters/00-introduction.md` and the five appendix files: 1,408 files. `--book GEN` checks one biblical book’s chapters. Positional paths check only those files. `--list` prints the expected paths and exits without checking. `--strict` treats warnings as failures; `--json` emits a machine-readable report; `--quiet` suppresses individual findings and prints the summary. Exit status is 0 when the check passes, 1 when it fails, and 2 for invalid usage or a missing manifest. At Stage 2, run the checker without `--strict`; the short-seed warnings are expected. Use `--strict` from Stage 4 onward.
 
-The checker verifies the manifest against `bible/toc.xml`; the expected file path for every Bible chapter; one level-one heading per file; the title’s reference to the book and chapter; heading levels and any numbered section/subsection order; the required and optional bold labels and their order; chapter word-count targets; the combined footnote namespace, including missing, duplicate, unused, numeric, and wrongly prefixed keys, nested references, `ibid.`, citation notes without a “Used for:” annotation, explanatory notes without an allowed label, content after the definitions, and a separate Sources, References, Notes, or Footnotes heading; pipe-table header, separator, row width, empty tables, captions, textual references, and bold leading cells; local Markdown links and heading anchors; curly quotation marks and apostrophes, the ellipsis character, ordinary spaces, hard breaks, tabs, hyphenated number ranges, Scripture verse ranges written with hyphens, and double hyphens; and body word counts excluding notes and code.
+The checker verifies the manifest against `bible/toc.xml`; the expected file path for every Bible chapter; one level-one heading per file; the title’s reference to the book and chapter; heading levels and any numbered section/subsection order; the required and optional bold labels and their order; chapter length warnings; the combined footnote namespace, including missing, duplicate, unused, numeric, and wrongly prefixed keys, nested references, `ibid.`, citation notes without a “Used for:” annotation, explanatory notes without an allowed label, content after the definitions, and a separate Sources, References, Notes, or Footnotes heading; pipe-table header, separator, row width, empty tables, captions, textual references, and bold leading cells; local Markdown links and heading anchors; curly quotation marks and apostrophes, the ellipsis character, ordinary spaces, hard breaks, tabs, hyphenated number ranges, Scripture verse ranges written with hyphens, and double hyphens; and body word counts excluding notes and code.
 
 The checker does not verify that a citation supports a claim, that a quotation matches its edition, that a historical reconstruction is sound, that an exegetical judgment is correct, that a visual register matches actual assets, that a table fits a typeset page, or that rendered note links and return links work. Those remain Stage 5 and Stage 7 checks. A passing run means the Markdown is structurally sound, not that the chapter is checked.
 
@@ -87,18 +87,18 @@ Write the complete plan before drafting. It must contain:
 2. The five purposes of the commentary and where each appears in the chapter architecture.
 3. The canon and scope decision: all 1,402 chapters in `bible/toc.xml`, including the Deuterocanon, with the canon-status question handled honestly.
 4. The one-to-one rule and the stable file manifest.
-5. The shape of a commentary chapter: required and optional moves, word targets, and the rules against padding and invention.
+5. The shape of a commentary chapter: required and optional moves, length guidance at 500 words per page, and the rules against padding and invention.
 6. The genre modes and the books or units assigned to each, with the common pitfalls of each mode.
 7. A book-by-book plan: file path, title, chapter count, mode, focus and key questions, and status. This is not a 1,402-chapter outline. It is the book-level plan that every chapter brief will follow.
-8. For the Introduction and each appendix: contents, purpose, scope, and page allocation. List promised documents, datasets, maps, and other reference material individually, not merely as categories.
+8. For the Introduction and each appendix: contents, purpose, scope, and body-text page allocation at 500 words per page. List promised documents, datasets, maps, and other reference material individually, not merely as categories.
 9. A complete visual register as specified in §3, including maps, figures, images, and appendix tables.
-10. A page budget and a status record for each biblical book.
+10. A body-text page budget, estimated at 500 words per page and excluding images and footnotes, and a status record for each biblical book.
 
-Budget the whole book, not just the prose. Include titles, the Introduction, the combined notes and citations, tables, maps, figures, images, appendix tables, front matter, and back matter. The working allocation is 1,596 pages: 10 for front/back matter, 14 for the Introduction, 1,527 for the 1,402 commentary chapters plus 125 emphasis pages, and 45 for Appendices A–E. A standard chapter is one page; an emphasis chapter is up to two. These are planning allowances, not measured lengths.
+Budget the whole book in body-text pages at 500 words per page. The estimate covers titles, the Introduction, commentary prose, appendix prose, table text, front matter, and back matter. It excludes images — maps, figures, photographs, and other graphics — and footnotes, which are estimated and reported separately. The working allocation is 1,596 pages on this basis: 10 for front and back matter, 14 for the Introduction, 1,527 for the 1,402 commentary chapters, and 45 for Appendices A–E. The 1,527-page chapter subtotal — 1,402 base pages plus 125 pages of additional allowance — is an envelope, not a uniform page-per-chapter rule: allocate less to less significant chapters and more to more significant ones, and record the reason for any substantial departure from the book’s average. These are planning estimates, not measured lengths or caps.
 
-Page counts depend on layout. Record word counts as a working measure, calibrate them against a representative typeset chapter, and revise the budget after actual builds. Do not silently equate a Markdown page or an assumed words-per-page ratio with a finished page.
+Page counts are estimates, not layout measurements. Calculate them by dividing the body-text word count by 500; do not count images or footnotes. The typeset book will usually be longer than the estimate because notes and images take space. After actual builds, calibrate the estimate against representative typeset pages, but keep the 500-words-per-page basis unless this file and `README.md` are revised together.
 
-**Exit check:** every Bible chapter in `bible/toc.xml` has a manifest entry; the count is 1,402; the Introduction and five appendices have entries; the page budget reconciles; coverage has no unexplained gaps or duplication; every planned visual has a register entry; the chapter architecture and genre modes are stated; and the status record is honest about the absence of a draft.
+**Exit check:** every Bible chapter in `bible/toc.xml` has a manifest entry; the count is 1,402; the Introduction and five appendices have entries; the body-text page budget reconciles at 500 words per page, with images and footnotes estimated separately; coverage has no unexplained gaps or duplication; every planned visual has a register entry; the chapter architecture and genre modes are stated; and the status record is honest about the absence of a draft.
 
 ### Stage 2 — Seed every manuscript file from the plan
 
@@ -150,7 +150,7 @@ Drafting may expose new research needs. Return to Stage 3 for those claims, read
 
 Keep the book open when writing a chapter. Match the book’s argument, recurring terms, and canonical connections. When the previous or next chapter is still provisional, record that dependency rather than inventing a transition. Avoid repeating an earlier chapter’s full explanation when a checked cross-reference will do.
 
-**Exit check:** the complete chapter architecture is present; the labels are in the required order; the word count is within the one-page target or the recorded emphasis allowance; notes and source records remain traceable; and the status is `drafted`, not `checked`.
+**Exit check:** the complete chapter architecture is present; the labels are in the required order; the body length matches the allowance recorded for the chapter and is proportionate to its significance; footnotes are not capped to satisfy a page estimate; source records remain traceable; and the status is `drafted`, not `checked`.
 
 ### Stage 5 — Check the chapter in separate passes
 
@@ -174,7 +174,7 @@ Read the openings, transitions, and closings of adjacent chapters in sequence. C
 
 Use the repository’s actual build tooling; discover it rather than inventing commands or claiming that a nonexistent pipeline passed. If no build is available, report that limitation. Inspect rendered output for the single combined note list, citation links and return links, tables, images, captions, emphasis, and page breaks. Resolve build warnings and inspect both representative pages and known difficult passages.
 
-Reconcile the measured page count with the 1,596-page budget. Confirm exactly 1,402 commentary chapters, one Introduction, and Appendices A–E. Remove planning debris and resolve editorial blockers before release. Do not delete permanent citations or scholarly caveats to make the commentary look finished. Report build results, remaining limitations, and any deliberate departures from the plan.
+Reconcile the body-text page estimate (body words divided by 500), the separately reported image and footnote extent, and the measured typeset pages with the 1,596-page planning estimate. Do not cut evidence or footnotes to make the estimate. Confirm exactly 1,402 commentary chapters, one Introduction, and Appendices A–E. Remove planning debris and resolve editorial blockers before release. Do not delete permanent citations or scholarly caveats to make the commentary look finished. Report build results, remaining limitations, and any deliberate departures from the plan.
 
 ## 3. The visual register
 
@@ -193,7 +193,7 @@ For each item, record:
 
 Use separate book-wide sequences for maps, figures, and images: “Map 12”, “Figure 3”, “Image 2”. Tables are numbered within their owning file: “Gen 1, Table 1”, “App. B, Table 2”. Planning IDs such as `map-01` and `app-b-table-02` disambiguate records; they are not prose citations. Assign planned numbers centrally, not independently in chapter drafts. Freeze released numbering; any necessary renumbering is a coordinated change to the register, manuscript, captions, and references.
 
-The one-page chapter does not carry a visual quota. A map or figure belongs to a book or major unit, not to every chapter. The default is at least one substantive visual for each major unit: the Pentateuch, the Historical Books, the Psalms and Wisdom, the Prophets, the Gospels, Acts and the Letters, the Deuterocanon, and the Introduction and appendices. Shorter books share a unit visual or rely on an appendix map. Additional tables and images must earn their space and fit the budget. A shared visual has one owner and number, with its other uses recorded; Appendix C’s catalog entry is not a new visual.
+A chapter does not carry a visual quota. A map or figure belongs to a book or major unit, not to every chapter. The default is at least one substantive visual for each major unit: the Pentateuch, the Historical Books, the Psalms and Wisdom, the Prophets, the Gospels, Acts and the Letters, the Deuterocanon, and the Introduction and appendices. Shorter books share a unit visual or rely on an appendix map. Additional tables and images must earn their space. Images are excluded from the body-text page estimate and reported separately, but they still need a production plan and a place in the typeset book. A shared visual has one owner and number, with its other uses recorded; Appendix C’s catalog entry is not a new visual.
 
 Every item needs a short caption, a source line, and an explicit textual reference by number. Data drawn from an appendix must point to the actual supporting table, not a convenient number. Maps must state the relevant date and distinguish boundaries, claims, and uncertain reconstructions. A placeholder caption, a map description, or a link to an image is not a finished asset. Tables must contain the promised data or comparison, not merely their titles.
 
@@ -221,6 +221,8 @@ Every item needs a short caption, a source line, and an explicit textual referen
 ### One list for citations and other notes
 
 **All source citations, explanatory notes, textual notes, scholarly qualifications, and working editorial questions use the same named-footnote system and appear in one list.** Do not split citations into a separate `## Sources`, References, or bibliography list. A citation note can also explain uncertainty; there is no need to create two notes for one evidentiary problem.
+
+Footnotes are excluded from the body-text page estimate and are never capped to meet it. Their length follows the evidence and the note conventions below.
 
 Put a named footnote reference immediately after the assertion, quotation, statistic, or caption it supports. The reference must take the reader directly to the citation and its locator, not merely to a source key that requires a second lookup. A note may cover a clearly bounded cluster of related facts, but must identify which source supports which claim. Cite the chapter’s opening, its close reading, its Christian reading, and every visual source line as carefully as the body.
 
@@ -297,13 +299,13 @@ Statistics carry a source, observation year or period, units, population or deno
 
 ## 5. The shape of a finished chapter
 
-The researched brief supplies the argument; the architecture supports it rather than replacing it. The chapter’s total allowance includes its footnotes, tables, and any visual. The standard chapter is about one page; an emphasis chapter may run to about two.
+The researched brief supplies the argument; the architecture supports it rather than replacing it. Page estimates cover body text only: 500 words per page, excluding images and footnotes. Length follows the passage’s significance and the state of the evidence. Record the planned body length in the brief when it departs substantially from the book’s average. A less significant chapter may run well under a page; a more significant chapter may run longer. Footnotes may be as full as the evidence requires.
 
 1. **Title.** One level-one heading with the book name, chapter number, and a short descriptive title: `# Genesis 1 — The God Who Creates`. The title must make the reference recognizable without the file name.
 2. **The text.** A required bold lead-in and a compact summary of the passage’s movement and central claim, normally 40–70 words. This is not a full quotation of the chapter.
 3. **Context.** A required bold lead-in and the historical, cultural, literary, and canonical setting needed to read the chapter, normally 50–90 words. The first chapter of a biblical book includes a short “book at a glance.”
 4. **Optional history, form, language, or closer look.** One or more of **History.**, **Form.**, **Language.**, or **A closer look.** when the chapter needs it. A psalm may need **Form.**; a narrative may need **History.**; a legal text may need **Language.**; an archaeological or textual detail may need **A closer look.**
-5. **Exposition.** The required heart of the chapter, normally 120–220 words. It follows the passage’s structure, explains key terms and images, and states the reading the commentary adopts.
+5. **Exposition.** The required heart of the chapter, normally 120–220 words, longer when the passage and evidence require it. It follows the passage’s structure, explains key terms and images, and states the reading the commentary adopts.
 6. **Optional interpretive options.** **Interpretive options.** when the disagreement is substantial enough to need its own paragraph. State the positions fairly, give the reason for the reading chosen, and leave the question open when it should remain open.
 7. **Christian reading.** A required paragraph, normally 50–90 words, placing the passage in the Christian canon and saying how it shapes Christian faith. Label later doctrine as later reception.
 8. **Optional theology or ethics.** **Theology.** or **Ethics.** when the passage calls for a doctrinal synthesis or a moral argument that does not fit inside **Christian reading.**
@@ -347,7 +349,7 @@ This is a deliberate simplification, not a lower standard. The chapter must stil
 
 ### Emphasis chapters
 
-A chapter may receive emphasis pages when its brief records why: canonical weight, interpretive difficulty, the size of the unit, or the need to cover a book’s introduction and first chapter together. The standard emphasis allowance is up to two pages and about 900 words. An emphasis chapter may use the optional moves more fully — **Interpretive options.**, **Theology.**, **Ethics.**, or **A closer look.** — but it may not add a second chapter’s worth of material or repeat the previous chapter.
+A chapter may receive an emphasis allowance when its brief records why: canonical weight, interpretive difficulty, the size of the unit, or the need to cover a book’s introduction and first chapter together. At 500 words per page, one page is about 500 words of body text and two pages about 1,000. There is no fixed ceiling. A longer chapter may use the optional moves more fully — **Interpretive options.**, **Theology.**, **Ethics.**, or **A closer look.** — but it may not add a second chapter’s worth of material, repeat the previous chapter, or pad to fill a page allowance.
 
 ### The Introduction
 
@@ -449,12 +451,12 @@ Before calling a chapter checked, complete every applicable item. Whole-book ite
 - [ ] **Statistics and measures:** source series, dates, units, denominators, base years, rounding, estimates, and calculations are stated and checked; ancient measures and currency are not converted without a named method.
 - [ ] **References:** every cited section, table, and visual exists and supports the claim; relative links resolve; every named footnote has exactly one definition and at least one reference in the same file. Reused notes support the same passage and qualification; shortened citations resolve unambiguously.
 - [ ] **Visuals:** the README register matches every actual table, map, figure, and image, its number, placement, caption, credit, source, rights status, and textual reference. Required assets and appendix datasets actually exist; placeholders are not counted as finished.
-- [ ] **Architecture and length:** the title, required labels, optional labels, and their order are correct; the chapter is within the one-page target or the recorded emphasis allowance; the book-at-a-glance appears in the book’s first chapter; the retired apparatus has not crept back in.
+- [ ] **Architecture and length:** the title, required labels, optional labels, and their order are correct; the body length matches the allowance recorded for the chapter and is proportionate to its significance; footnotes are not capped to satisfy a page estimate; the book-at-a-glance appears in the book’s first chapter; the retired apparatus has not crept back in.
 - [ ] **Language and sound:** terminology, names, tense, spelling, quotation marks, dashes, ellipses, and emphasis follow §6. Cadence has been checked; repetitions and mechanical scaffolding have been cut.
 - [ ] **Notes and citations:** citations, explanations, textual notes, qualifications, and editorial questions appear in one named-footnote list, ordered by first reference; no separate Sources or citation list remains. Editorial questions are resolved or remain declared blockers; permanent citations are retained; Appendix E is not being used as an evidence ledger.
 - [ ] **Integration:** the Introduction, README, book chapters, appendices, recurring terms, chronology, and visual counts agree; no obsolete second outline or contradictory register is being maintained.
 - [ ] **Structural checks:** `python3 tools/check_book.py --strict` passes for the chapter, or every reported error and warning is resolved or declared as a blocker. This does not replace the evidence, quotation, exegesis, visual, or rendering checks above.
-- [ ] **Rendering and budget:** available builds pass without unresolved warnings; the combined notes, citation and return links, tables, images, and emphasis have been inspected; measured length has been reconciled with the budget. Unavailable checks are reported, not asserted as passed.
+- [ ] **Rendering and budget:** available builds pass without unresolved warnings; the combined notes, citation and return links, tables, images, and emphasis have been inspected; the body-text page estimate at 500 words per page, the separately reported image and footnote extent, and the typeset length have been reconciled with the budget. Unavailable checks are reported, not asserted as passed.
 
 ## 8. Web research with TinyFish
 

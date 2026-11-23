@@ -4,7 +4,7 @@
 This is a Markdown-level checker, not a build. It verifies the things that can
 be established before rendering: the 1,408-file manifest derived from
 ``bible/toc.xml``, headings, the commentary's required bold labels, chapter
-length targets, the combined footnote namespace, pipe-table shape, local links,
+length guidance, the combined footnote namespace, pipe-table shape, local links,
 house typography, and word counts. It does not verify that a citation supports
 a claim, that a quotation matches its edition, that an exegetical judgment is
 sound, that a visual asset exists, or that a table fits a typeset page.
@@ -668,22 +668,24 @@ class Checker:
     def check_chapter_length(self, doc: Doc, entry: ManifestEntry | None) -> None:
         if entry is None or entry.kind != "chapter":
             return
+        # Page estimates use 500 body words per page; notes and images are excluded.
         if doc.words < 250:
             self.add(
                 "warning",
                 "chapter-short",
                 doc.path,
                 1,
-                f"chapter has {doc.words} body words; the standard target is 350–550",
+                f"chapter has {doc.words} body words; below the 250-word stub threshold",
             )
-        elif doc.words > 900:
+        elif doc.words > 1000:
             self.add(
-                "warning",
+                "info",
                 "chapter-long",
                 doc.path,
                 1,
-                f"chapter has {doc.words} body words; emphasis must be recorded and "
-                f"the two-page ceiling is about 900",
+                f"chapter has {doc.words} body words (about {doc.words / 500:.1f} pages "
+                f"at 500 words per page); confirm the longer allowance and its reason "
+                f"are recorded",
             )
         elif doc.words > 650:
             self.add(
@@ -691,8 +693,9 @@ class Checker:
                 "chapter-emphasis",
                 doc.path,
                 1,
-                f"chapter has {doc.words} body words; review whether the emphasis "
-                f"allowance is recorded in README.md",
+                f"chapter has {doc.words} body words (about {doc.words / 500:.1f} pages "
+                f"at 500 words per page); review whether the longer allowance is "
+                f"recorded in the chapter brief",
             )
 
     def check_tables(self, doc: Doc) -> None:
